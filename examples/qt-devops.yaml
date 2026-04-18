@@ -1,0 +1,118 @@
+# Qt DevOps Automation 配置示例
+
+name: MyAwesomeQtApp
+version: 2.1.0
+description: 一个使用Qt6构建的跨平台应用程序
+
+# 源代码配置
+source_dirs:
+  - src
+  - src/widgets
+  - src/core
+header_dirs:
+  - include
+  - include/private
+resource_files:
+  - resources/app.qrc
+
+# 构建配置
+build:
+  build_system: cmake
+  qt_version: "6.6.0"
+  qt_modules:
+    - Core
+    - Gui
+    - Widgets
+    - Network
+    - Sql
+    - Concurrent
+  cmake_min_version: "3.16"
+  c_standard: "11"
+  cpp_standard: "20"
+  build_dir: build
+  install_dir: install
+  build_types:
+    - Debug
+    - Release
+    - RelWithDebInfo
+  default_build_type: Release
+  compiler_flags:
+    - -Wall
+    - -Wextra
+    - -Wpedantic
+  defines:
+    QT_NO_CAST_TO_ASCII: "1"
+    QT_NO_CAST_FROM_ASCII: "1"
+
+# 测试配置
+test:
+  test_framework: qttest
+  test_dir: tests
+  unit_test_dir: tests/unit
+  integration_test_dir: tests/integration
+  auto_generate_tests: true
+  coverage_enabled: true
+  coverage_tool: gcov
+  valgrind_enabled: false
+  test_timeout: 300
+  parallel_jobs: 4
+
+# CI/CD配置
+cicd:
+  enabled: true
+  platforms:
+    - ubuntu-latest
+    - windows-latest
+    - macos-latest
+  triggers:
+    - push
+    - pull_request
+  artifacts:
+    - build/bin/*
+    - build/lib/*
+  deploy_targets:
+    - name: github-releases
+      type: package
+      format: zip
+    - name: docker-hub
+      type: docker
+      image: myregistry/myapp
+  docker_enabled: true
+  docker_image: ubuntu:22.04
+
+# 文档配置
+doc:
+  tool: doxygen
+  output_dir: docs/generated
+  config_file: Doxyfile
+  auto_generate: true
+  include_private: false
+  generate_qhp: true
+  generate_markdown: true
+  generate_html: true
+
+# 代码重构配置
+refactor:
+  enabled: true
+  clang_tidy_enabled: true
+  clang_tidy_checks:
+    - cppcoreguidelines-*
+    - modernize-*
+    - performance-*
+    - readability-*
+    - bugprone-*
+    - -modernize-use-trailing-return-type
+  clazy_enabled: true
+  clazy_checks:
+    - level2
+    - qstring-allocations
+    - function-args-by-ref
+    - returning-data-from-temporary
+    - connect-by-name
+  auto_apply_safe_fixes: false
+
+# 扩展配置
+extra:
+  company: MyCompany
+  copyright: "2024 MyCompany Inc."
+  license: MIT
